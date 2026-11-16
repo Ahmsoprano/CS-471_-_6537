@@ -1,6 +1,9 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Book
+from django.db.models import Q
+from django.db.models import Count, Sum, Avg, Max, Min
+
 
 # def index(request):
 #     name = request.GET.get("name") or "world!"
@@ -98,3 +101,45 @@ def complex_query(request):
         return render(request, 'bookmodule/bookList.html', {'books': mybooks})
     else:
         return render(request, 'bookmodule/index.html')
+
+
+def lab8_task1(request):
+    books = Book.objects.filter(Q(price__lte=80))
+    return render(request, 'bookmodule/bookList.html', {'books': books})
+
+
+def lab8_task2(request):
+    books = Book.objects.filter(
+        Q(edition__gt=3) &
+        (Q(title__icontains='qu') | Q(author__icontains='qu'))
+    )
+
+    return render(request, 'bookmodule/bookList.html', {'books': books})
+
+
+
+def lab8_task3(request):
+    books = Book.objects.filter(
+        ~Q(edition__gt=3) &
+        ~(Q(title__icontains='qu') | Q(author__icontains='qu'))
+    )
+
+    return render(request, 'bookmodule/bookList.html', {'books': books})
+
+
+
+def lab8_task4(request):
+    books = Book.objects.order_by('price')
+    return render(request, 'bookmodule/bookList.html', {'books': books})
+
+
+def lab8_task5(request):
+    stats = Book.objects.aggregate(
+        total_books=Count('id'),
+        total_price=Sum('price'),
+        average_price=Avg('price'),
+        max_price=Max('price'),
+        min_price=Min('price')
+    )
+
+    return render(request, 'bookmodule/lab8_task5.html', stats)
