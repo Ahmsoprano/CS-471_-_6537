@@ -1,0 +1,20 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %}Delete Book{% endblock title %}
+
+{% block content %}
+
+<h2>Delete Book</h2>
+
+<p>Are you sure you want to delete "{{ book.title }}"?</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Delete Book</button>
+
+    <a href="{% url 'books.lab10_part1_listbooks' %}">Cancel</a>
+</form>
+
+{% endblock content %}
